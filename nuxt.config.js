@@ -1,8 +1,8 @@
 const site = {
   url: 'https://skaina.com',
-  title: 'Your truth, your legacy. Forever.',
+  title: 'Skaina — Proof of Reality in an AI World.',
   description:
-    'Your truth, your legacy. Forever.',
+    'Skaina is the decentralized trust layer for AI—cryptographically verifying human-created content, authentic training datasets, and digital provenance on-chain.',
   image: 'https://skaina.com/og-banner.jpg', // put the banner (1200x630 crop) in static/og-banner.jpg
   keywords: ['payments', 'blockchain'].join(', '),
 }
