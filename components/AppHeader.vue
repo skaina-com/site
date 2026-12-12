@@ -1,12 +1,10 @@
 <template>
   <header class="app-header">
     <v-header
-      logo="images/logo.svg"
-  :menu-items="menuItems"
-  logo-width="180"
+      logo="images/logo-white.png"
+      :menu-items="menuItems"
+      :badge="badge"
     />
-      <div class="hero">
-  </div>
   </header>
 </template>
 
@@ -15,30 +13,33 @@ export default {
   name: 'AppHeader',
   data() {
     return {
+      badge: {
+        label: 'Testnet live Q1 2027',
+        link: 'https://testnet.skaina.com',
+      },
       headerCta: {
         label: 'Start Building',
         link: process.env.skainaDashboardUrl,
       },
-      menuItems: [        
-       {
+      menuItems: [
+        {
           name: 'About',
           link: '/about/',
         },
-        //     {
+        // {
         //   name: 'Contact',
         //   link: '/contact/',
         // },
         {
-           name: 'Github',
-           link: 'https://github.com/skaindev',
-           external: true,
-         },
+          name: 'Github',
+          link: 'https://github.com/skaindev',
+          external: true,
+        },
         {
           name: 'X.com',
           link: 'https://x.com/xSkaina',
           external: true,
-        },       
-
+        },
       ],
     }
   },
@@ -50,24 +51,10 @@ export default {
   position: sticky;
   top: 0;
   z-index: 100;
-  color: black;
-  background-color: #fff;
-  height: 3.5rem;
-  align-items: center;
-  border-bottom: 1px solid #111;
-  padding: 0.5rem 0;
-
-.header-container img {
-  width: 180px;
-  height: auto;
- 
-}
-
-.app-header img {
-  max-height: 100%;
-  width: auto;
-}
-
-  
+  color: var(--color-text);
+  background-color: rgba(5, 8, 15, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
 }
 </style>

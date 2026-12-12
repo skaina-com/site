@@ -2,7 +2,6 @@
   <div id="layout-root">
     <AppLegalConsent />
 
-    <AppBanner />
     <AppHeader />
 
     <main class="main-content">
@@ -14,14 +13,12 @@
 </template>
 
 <script>
-import AppBanner from '@/components/AppBanner.vue'
 import AppHeader from '@/components/AppHeader.vue'
 import AppCopyright from '@/components/AppCopyright.vue'
 import AppLegalConsent from '@/components/AppLegalConsent.vue'
 
 export default {
   components: {
-    AppBanner,
     AppHeader,
     AppCopyright,
     AppLegalConsent
