@@ -1,6 +1,13 @@
 <template>
   <section class="hero-section">
-    <v-container>
+    <v-image
+      path="images/hero-bg.webp"
+      alt=""
+      aria-hidden="true"
+      height="100%"
+      class="hero-bg"
+    />
+    <v-container class="hero-container">
       <v-stack
         justify="space-between"
         align="center"
@@ -10,15 +17,17 @@
       >
         <v-stack direction="column" class="hero-content-container">
           <h1 class="hero-title">
-            <span class="text-gradient-headline">Your truth, your legacy.</span>
-            <span class="text-gradient-accent hero-title-accent">Forever.</span>
+            <span class="text-gradient-headline">Proof of Reality</span>
+            <span class="text-gradient-accent hero-title-accent">in an AI World.</span>
           </h1>
           <v-stack direction="column">
-            <app-section-descriptor
-              description="Skaina is a next-generation blockchain designed to preserve what truly matters: documents, patents, proofs, records, and digital assets that must never be lost, altered, or destroyed.
-               Built for permanence. Engineered for truth. Powered by a decentralized network that protects your legacy — forever."
-              class="hero-description"
-            />
+            <p class="hero-subtext">
+              As synthetic media floods the internet, knowing what is real
+              becomes priceless. Skaina provides an immutable verification
+              network that proves content origin, tracks AI training data
+              lineage, and safeguards human authenticity. Testnet goes live Q1
+              2027.
+            </p>
             <v-stack align="center" gap="1.5rem" sm-gap="1rem" wrap>
               <div class="cta-button">
                 <router-link
@@ -43,14 +52,6 @@
             </v-stack>
           </v-stack>
         </v-stack>
-        <div class="hero-image">
-          <v-image
-            path="images/skaina-sphere.webp"
-            alt="Skaina network sphere"
-            responsive
-            class="hero-sphere"
-          />
-        </div>
       </v-stack>
     </v-container>
   </section>
@@ -73,96 +74,65 @@ export default {
 </script>
 
 <style>
-@import url('../lib/media-query-helper.css');
-
 .hero-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(26rem, 33vw, 42rem);
+  overflow: hidden;
   background: transparent !important;
-  padding: 0 0 5rem !important;
-  margin-top: 2rem !important;
-
-  @media (--viewport-small) {
-    padding: 10px 0 !important;
-    margin-top: 1rem !important;
-  }
+  padding: 3rem 0 !important;
+  margin-top: 0 !important;
 }
 
-.hero-image {
-  position: relative;
-  max-width: 36rem;
-  width: 100%;
-
-  @media (--viewport-medium) {
-    margin-right: 0;
-  }
-
-  @media (--viewport-small) {
-    margin-top: 2rem;
-  }
-}
-
-.hero-image::before {
-  content: '';
+.hero-bg {
   position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.28), transparent 68%);
-  animation: sphere-glow 5s ease-in-out infinite;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 38%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 38%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
 }
 
-.hero-sphere {
+.hero-container {
   position: relative;
-  display: block;
-  animation: sphere-float 9s ease-in-out infinite;
+  z-index: 1;
+  width: 100%;
 }
 
-@keyframes sphere-glow {
-  0%,
-  100% {
-    opacity: 0.5;
-    transform: scale(0.95);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
+.hero-section button {
+  min-width: 11rem;
+  padding: 0.95rem 2.25rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
 }
 
-@keyframes sphere-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-image::before,
-  .hero-sphere {
-    animation: none;
-  }
-}
-
-.hero-description {
-  margin-block: 2rem;
+.hero-subtext {
+  max-width: 36rem;
+  margin: 1.5rem 0 2.25rem;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
 }
 
 .hero-content-container {
-  max-width: 40rem !important;
-  margin-top: 4rem !important;
-
-  @media (--viewport-medium) {
-    margin-top: 1rem !important;
-  }
+  max-width: 46rem !important;
+  margin-top: 0 !important;
 }
 
 .hero-title {
   margin-block: 0;
-  max-width: 30ch;
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-size: clamp(1.9rem, 6.5vw, 3.1rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -175,4 +145,25 @@ export default {
 .hero-title-accent {
   filter: drop-shadow(0 0 22px rgba(34, 211, 238, 0.35));
 }
+
+@media (min-width: 768px) {
+  .hero-title > span {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-section {
+    padding: 1.5rem 0 2rem !important;
+  }
+
+  .hero-subtext {
+    font-size: 1rem;
+  }
+
+  .hero-bg {
+    opacity: 0.4;
+  }
+}
+
 </style>
