@@ -3,7 +3,7 @@ const site = {
   title: 'Your truth, your legacy. Forever.',
   description:
     'Your truth, your legacy. Forever.',
-  image: 'https://skaina.com/',
+  image: 'https://skaina.com/og-banner.jpg', // put the banner (1200x630 crop) in static/og-banner.jpg
   keywords: ['payments', 'blockchain'].join(', '),
 }
 
@@ -21,6 +21,8 @@ export default {
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'format-detection', content: 'telephone=no' },
+      { name: 'theme-color', content: '#05080f' },
+      { name: 'color-scheme', content: 'dark' },
 
       // Primary meta tags
       { hid: 'title', name: 'title', content: site.title },
@@ -53,7 +55,7 @@ export default {
       },
       { hid: 'twitter:image', property: 'twitter:image', content: site.image },
     ],
-    link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.png' }],
+    link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     script: (() => {
       const tags = []
 
@@ -120,14 +122,15 @@ build: {
 
   googleFonts: {
     families: {
+      Poppins: [400, 500, 600, 700, 800],
+      // Still used by inner pages/components until they're migrated:
       Montserrat: [500, 600, 700],
       Play: [400, 700],
       Rajdhani: [400, 500, 600, 700],
       Roboto: [400, 500, 700, 900],
       Sora: [300, 400, 600, 700],
-      'Prosto One': [400],  
-     },
-    display: 'block',
+    },
+    display: 'swap',
     prefetch: true,
     preconnect: true,
     preload: true,

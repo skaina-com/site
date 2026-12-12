@@ -44,8 +44,9 @@ export default {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: #0a0a0a;
+  background: #0b1220;
   color: #fff;
+  border-top: 1px solid var(--color-border);
   z-index: 9999;
   padding: 1rem;
 }
@@ -61,12 +62,12 @@ export default {
 }
 
 .legal-content a {
-  color: #4da3ff;
+  color: #22d3ee;
   text-decoration: underline;
 }
 
 .legal-btn {
-  background: #4da3ff;
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
   border: none;
   color: #000;
   padding: 0.5rem 1.25rem;

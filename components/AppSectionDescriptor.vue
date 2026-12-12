@@ -64,8 +64,8 @@ export default {
   font-size: 1.375rem;
   line-height: 2rem;
   margin-top: 1.2rem;
-  margin-bottom: 1.2rem;;
-  color: black;
+  margin-bottom: 1.2rem;
+  color: var(--color-text-muted);
 
 
   @media (--viewport-medium) {

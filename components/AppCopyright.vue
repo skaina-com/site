@@ -25,20 +25,20 @@ export default {
   justify-content: center;
   align-items: center;
   padding: 1.5rem;
-  background-color: #fff;
-  border-top: 1px solid #111;
-  color: black;
+  background-color: rgba(5, 8, 15, 0.85);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
   font-size: 1rem;
   gap: 0.5rem; /* spacing between links and text */
 }
 
 .app-copyright .link {
-  color: #888;
+  color: var(--color-text-muted);
   text-decoration: none;
 }
 
 .app-copyright .link:hover {
-  color: #444;
+  color: var(--color-blue);
 }
 
 .app-copyright .separator {

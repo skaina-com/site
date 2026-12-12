@@ -113,7 +113,7 @@ a {
   background: none;
   white-space: nowrap;
   opacity: 1;
-  transition: opacity 0.5s;
+  transition: filter 0.25s, transform 0.25s, box-shadow 0.25s;
 
   @media (--viewport-medium) {
     font-size: 0.875rem;
@@ -130,28 +130,29 @@ button:disabled {
 
 /* Primary Button Styles */
 button[data-variant='primary'] {
-  color: #000;
+  color: #05080f;
   font-size: 1.2rem;
-  border: 2px solid #3b3b3b; /* width, style, color */
-  background-color: #fff;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
   padding: 0.5rem 1rem;
-  border-radius: 4px;
+  border-radius: 999px;
   cursor: pointer;
-  
-
 }
 button[data-variant='primary']:disabled {
   background: linear-gradient(180deg, #2b2b2b -4.5%, #4e4e4e 100.1%);
+  box-shadow: none;
 }
 
 /* Outline Button Styles */
 button[data-variant='outline'] {
- color: #000;
+  color: #22d3ee;
   font-size: 1.2rem;
-  border: 2px solid #3b3b3b; /* width, style, color */
-  background-color: #fff;
+  border: 2px solid #22d3ee;
+  background-color: rgba(34, 211, 238, 0.06);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.2), inset 0 0 16px rgba(34, 211, 238, 0.08);
   padding: 0.5rem 1rem;
-  border-radius: 4px;
+  border-radius: 999px;
   cursor: pointer;
 }
 
@@ -193,6 +194,8 @@ a[disabled='true'] {
 /* Hover styles */
 button:hover:not(:disabled),
 a:not([disabled='true']):hover {
-  opacity: 0.5;
+  opacity: 1;
+  filter: brightness(1.15);
+  transform: translateY(-1px);
 }
 </style>
