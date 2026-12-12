@@ -22,6 +22,6 @@ main {
 }
 
 main > * {
-  margin-top: 6rem;
+  margin-top: 0;
 }
 </style>
