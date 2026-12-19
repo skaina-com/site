@@ -1,5 +1,10 @@
 <template>
   <div class="app-copyright">
+    <v-image
+      path="images/logo-mark.png"
+      alt="Skaina"
+      class="copyright-mark"
+    />
     <v-text font="sans" size="1rem">
       <a href="/terms/" class="link">Terms</a>
       <span class="separator">© {{ currentYear }} Skaina.</span>
@@ -20,6 +25,11 @@ export default {
 </script>
 
 <style scoped>
+.copyright-mark {
+  width: 1.5rem !important;
+  margin-right: 1rem;
+}
+
 .app-copyright {
   display: flex;
   justify-content: center;
