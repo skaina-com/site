@@ -61,7 +61,10 @@ export default {
       },
       { hid: 'twitter:image', property: 'twitter:image', content: site.image },
     ],
-    link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+    link: [
+      { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+    ],
     script: (() => {
       const tags = []
 
