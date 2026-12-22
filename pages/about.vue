@@ -257,6 +257,7 @@ export default {
 <style scoped>
 .about-section {
   padding: 3.5rem 0;
+  background-color: transparent !important;
 }
 
 .about-intro {
