@@ -1,7 +1,7 @@
 <template>
   <div class="app-copyright">
     <v-image
-      path="images/logo-mark.png"
+      path="images/logo-c.png"
       alt="Skaina"
       class="copyright-mark"
     />
