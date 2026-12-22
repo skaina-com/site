@@ -1,7 +1,7 @@
 <template>
   <header class="app-header">
     <v-header
-      logo="images/logo-white.png"
+      logo="images/logo-neon.png"
       :menu-items="menuItems"
       :badge="badge"
     />
@@ -32,7 +32,7 @@ export default {
         // },
         {
           name: 'Github',
-          link: 'https://github.com/skaindev',
+          link: 'https://github.com/skaina-com',
           external: true,
         },
         {
