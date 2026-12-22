@@ -36,7 +36,7 @@
         </aside>
 
         <!-- Content -->
-        <main class="wp-content">
+        <div class="wp-content">
           <section
             v-for="(section, index) in sections"
             :id="section.id"
@@ -159,7 +159,7 @@
               </div>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </v-container>
   </div>
@@ -655,6 +655,13 @@ export default {
 </script>
 
 <style scoped>
+.wp,
+.wp-layout,
+.wp-content,
+.wp-section {
+  background-color: transparent !important;
+}
+
 .wp-cover {
   padding: 4.5rem 0 3rem;
   background: radial-gradient(
